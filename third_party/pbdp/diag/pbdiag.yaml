@@ -1,0 +1,249 @@
+# PeraBots Diagnostic Protocol (PBDP) - data dictionary. SINGLE SOURCE OF TRUTH for identification, live data,
+# fault codes (DTCs), actuator tests, routines and guided repair. Like an ODX file for one robot family.
+# Generate:  make -C common/diag gen   ->  pbdiag_dict.hpp (firmware + host C++)  +  pbdiag_dict.json (studio, RoboSim)
+# Rules: IDs never change meaning once released (add new ones instead); bump `version` on any change.
+# `parts` / `group` refer to part names / audit groups of the robot package (robosim/robots/<name>/robot.json),
+# so tools can highlight the part in the 3D model.
+
+version: 2
+robot: KATI Design 5L
+
+nodes:                       # addressable units (like ECUs); the main board is the gateway to the others
+  - {id: 0x01, key: main, name: Main board, mcu: STM32H743VIT6, gateway: true,
+     links: [usb_cdc, espnow], parts: ["main board (STM32H743, in the base)"]}
+  - {id: 0x02, key: head, name: LiDAR head board, mcu: STM32H743VIT6, via: main, link: slipring_uart,
+     parts: ["head: custom PCB (STM32H743 head board)"]}
+  - {id: 0xF0, key: tester, name: Diagnostic tester (studio / RoboSim)}
+
+# ------------------------------------------------------------------ identification + live data (read / write by ID)
+# type: u8 u16 u32 i16 i32 f32 str<N> bytes<N>;  value = raw * scale + offset;  rate = max stream rate (Hz)
+dids:
+  # identification (UDS-style F1xx), every node
+  - {id: 0xF187, node: all, name: part_number, type: str16, desc: Board part number}
+  - {id: 0xF189, node: all, name: fw_version, type: str16, desc: Firmware version (git describe)}
+  - {id: 0xF18A, node: all, name: fw_hash, type: str12, desc: Firmware git hash}
+  - {id: 0xF18C, node: all, name: serial, type: str24, desc: Board serial (STM32 unique ID, hex)}
+  - {id: 0xF191, node: all, name: hw_rev, type: u8, desc: Board hardware revision}
+  - {id: 0xF1A0, node: all, name: calib_id, type: u32, write: true, desc: Calibration set ID (from RoboSim / jig), 0 = none}
+  - {id: 0xF1A1, node: all, name: uptime, type: u32, unit: s}
+  - {id: 0xF1A2, node: all, name: reset_reason, type: u8, enum: {0: power_on, 1: pin, 2: brownout, 3: watchdog, 4: software, 5: hardfault}}
+  - {id: 0xF1A3, node: all, name: reset_count, type: u16}
+  - {id: 0xF1A4, node: all, name: mcu_temp, type: i16, scale: 0.1, unit: degC}
+  - {id: 0xF1A5, node: all, name: dict_hash, type: u32, desc: CRC-32 of this dictionary the firmware was built with (tester checks it matches)}
+  # main board
+  - {id: 0x0100, node: main, name: battery_voltage, type: u16, scale: 0.001, unit: V, min: 6.0, max: 8.5, rate: 10, parts: ["battery 18650 cells x 2 (2S)"]}
+  - {id: 0x0101, node: main, name: cell1_voltage, type: u16, scale: 0.001, unit: V, min: 3.0, max: 4.25, rate: 10}
+  - {id: 0x0102, node: main, name: cell2_voltage, type: u16, scale: 0.001, unit: V, min: 3.0, max: 4.25, rate: 10}
+  - {id: 0x0103, node: main, name: battery_current, type: i16, scale: 0.001, unit: A, rate: 50}
+  - {id: 0x0104, node: main, name: rail_5v, type: u16, scale: 0.001, unit: V, min: 4.75, max: 5.25, rate: 10}
+  - {id: 0x0105, node: main, name: rail_3v3, type: u16, scale: 0.001, unit: V, min: 3.20, max: 3.40, rate: 10}
+  - {id: 0x0106, node: main, name: power_switches, type: u8, desc: "P-FET switch states (bit0 drive, bit1 lidar spin, bit2 servos, bit3 laser)"}
+  - {id: 0x0110, node: main, name: wheel_speed_l, type: i16, scale: 0.1, unit: mm/s, rate: 100, parts: ["N20 L motor can"]}
+  - {id: 0x0111, node: main, name: wheel_speed_r, type: i16, scale: 0.1, unit: mm/s, rate: 100, parts: ["N20 R motor can"]}
+  - {id: 0x0112, node: main, name: encoder_l, type: i32, unit: counts, rate: 100}
+  - {id: 0x0113, node: main, name: encoder_r, type: i32, unit: counts, rate: 100}
+  - {id: 0x0114, node: main, name: motor_current_l, type: i16, unit: mA, rate: 100}
+  - {id: 0x0115, node: main, name: motor_current_r, type: i16, unit: mA, rate: 100}
+  - {id: 0x0120, node: main, name: head_rev_s, type: u16, scale: 0.001, unit: rev/s, rate: 20}
+  - {id: 0x0121, node: main, name: spin_duty, type: u8, unit: "%", rate: 20, parts: ["LiDAR spin motor N20 + encoder"]}
+  - {id: 0x0122, node: main, name: spin_current, type: i16, unit: mA, rate: 20}
+  - {id: 0x0130, node: main, name: imu_gyro_z, type: i16, scale: 0.01, unit: deg/s, rate: 100}
+  - {id: 0x0131, node: main, name: imu_heading, type: i16, scale: 0.01, unit: deg, rate: 50}
+  - {id: 0x0132, node: main, name: imu_tilt, type: i16, scale: 0.01, unit: deg, rate: 50}
+  - {id: 0x0140, node: main, name: line_raw, type: bytes32, desc: "16 x u16 QRE1113 codes (LED on - off)", rate: 100, parts: ["sensor board QRE1113 x 16 (underside)"]}
+  - {id: 0x0141, node: main, name: line_position, type: i16, scale: 0.1, unit: mm, rate: 100}
+  - {id: 0x0142, node: main, name: colour_rgbc, type: bytes32, desc: "4 x (R,G,B,C) u16 TCS34725", rate: 20, parts: ["sensor board 4 x TCS34725 + white LEDs (underside)"]}
+  - {id: 0x0143, node: main, name: colour_class, type: bytes4, desc: "4 x class index (0 unknown, 1 white, 2 black, 3 green, 4 red)", rate: 20}
+  - {id: 0x0150, node: main, name: slipring_rx_frames, type: u32, desc: Frames received from the head board}
+  - {id: 0x0151, node: main, name: slipring_crc_errors, type: u32}
+  - {id: 0x0160, node: main, name: camera_fps, type: u8, unit: fps, rate: 2, parts: ["camera OV2640 module PCB"]}
+  - {id: 0x0161, node: main, name: camera_tilt, type: i16, scale: 0.1, unit: deg, rate: 20}
+  # head board
+  - {id: 0x0200, node: head, name: ccd_peak, type: u16, unit: codes, rate: 50, parts: ["head: TCD1201D ceramic body (CDIP-22)"]}
+  - {id: 0x0201, node: head, name: ccd_noise_mad, type: u16, scale: 0.1, unit: codes, rate: 10}
+  - {id: 0x0202, node: head, name: ccd_dark_mean, type: u16, unit: codes, rate: 10}
+  - {id: 0x0203, node: head, name: laser_pulse, type: u16, scale: 0.1, unit: "%", rate: 20, parts: ["head: laser 650 nm (moves up/down)"]}
+  - {id: 0x0204, node: head, name: laser_height, type: u16, scale: 0.1, unit: mm, rate: 20}
+  - {id: 0x0205, node: head, name: dropout_pct, type: u16, scale: 0.1, unit: "%", rate: 5}
+  - {id: 0x0206, node: head, name: points_per_s, type: u16, rate: 5}
+  - {id: 0x0207, node: head, name: drop_counts, type: bytes12, desc: "saturated, double peak, phantom (3 x u32)", rate: 1}
+  - {id: 0x0208, node: head, name: head_angle, type: u16, scale: 0.01, unit: deg, rate: 50}
+  - {id: 0x0209, node: head, name: index_period, type: u32, unit: us, rate: 20}
+
+# ------------------------------------------------------------------ fault codes
+# code = 0xSSNNNN: SS = system (01 lidar, 02 drive, 03 power, 04 floor sensors, 05 comms, 06 camera, 07 system)
+# debounce: set after `fail` bad checks in a row, heal after `heal` good ones; confirmed after `confirm` operation cycles
+# severity: info | warning | error | critical (critical = the robot stops)
+dtcs:
+  - {code: 0x010001, node: main, name: LIDAR_SPIN_UNDERSPEED, severity: error, check: "head_rev_s < 0.8 x target for 2 s while spinning",
+     debounce: {fail: 20, heal: 20, confirm: 1}, freeze: [0x0120, 0x0121, 0x0122, 0x0100], group: spin motor, tree: T_SPIN}
+  - {code: 0x010002, node: main, name: LIDAR_NO_INDEX, severity: error, check: "no hall index pulse for 2 s with spin duty > 40 %",
+     debounce: {fail: 1, heal: 3, confirm: 1}, freeze: [0x0121, 0x0122], parts: ["main board ICs (STM32H743VIT6, ICM-20948 IMU, TB6612FNG, BMS, buck, LDO, MOSFET switches)"], tree: T_INDEX}
+  - {code: 0x010003, node: head, name: CCD_NO_SIGNAL, severity: error, check: "ccd_peak - ccd_dark_mean < 50 codes over 100 laser-on frames at full pulse",
+     debounce: {fail: 3, heal: 3, confirm: 1}, freeze: [0x0200, 0x0202, 0x0203], parts: ["head: TCD1201D ceramic body (CDIP-22)", "head: FFC flat cable 12-way 0.5 mm (CCD -> STM32)"], tree: T_CCD}
+  - {code: 0x010004, node: head, name: CCD_NOISE_HIGH, severity: warning, check: "ccd_noise_mad > 8 codes (dark frames)",
+     debounce: {fail: 10, heal: 10, confirm: 2}, freeze: [0x0201, 0x0202, 0xF1A4], tree: T_CCD_NOISE}
+  - {code: 0x010005, node: head, name: LASER_OPEN, severity: error, check: "laser driver current < 5 mA when on",
+     debounce: {fail: 3, heal: 3, confirm: 1}, freeze: [0x0203], parts: ["head: laser 650 nm (moves up/down)"], tree: T_LASER}
+  - {code: 0x010006, node: head, name: LASER_WEAK, severity: warning, check: "auto exposure at 100 % pulse and the dot peak < 30 % of target (white jig board at 200 mm)",
+     debounce: {fail: 50, heal: 50, confirm: 2}, freeze: [0x0200, 0x0203], tree: T_LASER}
+  - {code: 0x010007, node: head, name: WINDOW_GHOST_HIGH, severity: warning, check: "near-range ghost peak > 25 % of the dot peak (dirty / scratched window ring)",
+     debounce: {fail: 100, heal: 100, confirm: 2}, freeze: [0x0200, 0x0205], parts: ["window ring (acrylic tube 90/84, lifts off with the cap)"], tree: T_WINDOW}
+  - {code: 0x010008, node: head, name: LIFT_SERVO_STALL, severity: error, check: "laser height off its command by > 2 mm for 0.5 s",
+     debounce: {fail: 5, heal: 5, confirm: 1}, freeze: [0x0204], parts: ["head: laser lift servo (3.7 g micro)"], tree: T_LIFT}
+  - {code: 0x010009, node: head, name: DROPOUT_HIGH, severity: warning, check: "dropout_pct > 20 % for 10 s in a known scene",
+     debounce: {fail: 10, heal: 10, confirm: 2}, freeze: [0x0205, 0x0207], tree: T_DROPOUT}
+  - {code: 0x020001, node: main, name: ENCODER_MISMATCH_L, severity: error, check: "left encoder < 20 % of expected counts at > 50 % PWM",
+     debounce: {fail: 10, heal: 10, confirm: 1}, freeze: [0x0110, 0x0112, 0x0114], parts: ["N20 L encoder PCB"], tree: T_ENCODER}
+  - {code: 0x020002, node: main, name: ENCODER_MISMATCH_R, severity: error, check: "right encoder < 20 % of expected counts at > 50 % PWM",
+     debounce: {fail: 10, heal: 10, confirm: 1}, freeze: [0x0111, 0x0113, 0x0115], parts: ["N20 R encoder PCB"], tree: T_ENCODER}
+  - {code: 0x020003, node: main, name: MOTOR_OVERCURRENT, severity: critical, check: "motor current > 700 mA for 300 ms (stall)",
+     debounce: {fail: 3, heal: 20, confirm: 1}, freeze: [0x0114, 0x0115, 0x0100], tree: T_STALL}
+  - {code: 0x020004, node: main, name: WHEEL_SLIP, severity: info, check: "wheel odometry vs IMU yaw differ > 15 deg/s for 0.5 s",
+     debounce: {fail: 5, heal: 5, confirm: 3}, freeze: [0x0110, 0x0111, 0x0130], tree: T_SLIP}
+  - {code: 0x030001, node: main, name: BATTERY_LOW, severity: warning, check: "battery_voltage < 6.8 V", debounce: {fail: 20, heal: 50, confirm: 1}, freeze: [0x0100, 0x0103], tree: T_BATTERY}
+  - {code: 0x030002, node: main, name: BATTERY_CRITICAL, severity: critical, check: "battery_voltage < 6.2 V or a cell < 3.0 V", debounce: {fail: 5, heal: 50, confirm: 1}, freeze: [0x0100, 0x0101, 0x0102], tree: T_BATTERY}
+  - {code: 0x030003, node: main, name: CELL_IMBALANCE, severity: warning, check: "|cell1 - cell2| > 0.15 V at rest", debounce: {fail: 20, heal: 20, confirm: 2}, freeze: [0x0101, 0x0102],
+     parts: ["battery contacts (nickel plates + springs)"], tree: T_BATTERY}
+  - {code: 0x030004, node: main, name: RAIL_5V_OUT_OF_RANGE, severity: error, check: "rail_5v outside 4.75 .. 5.25 V", debounce: {fail: 10, heal: 10, confirm: 1}, freeze: [0x0104, 0x0100, 0x0103], tree: T_RAILS}
+  - {code: 0x040001, node: main, name: LINE_CHANNEL_STUCK, severity: warning, check: "a QRE1113 channel moves < 30 codes while the others swing > 500 (driving over a line)",
+     debounce: {fail: 50, heal: 50, confirm: 2}, freeze: [0x0140], parts: ["sensor board QRE1113 x 16 (underside)"], tree: T_LINE}
+  - {code: 0x040002, node: main, name: COLOUR_SENSOR_NO_ACK, severity: error, check: "TCS34725 (via TCA9548A channel) does not ACK on I2C", debounce: {fail: 3, heal: 3, confirm: 1},
+     freeze: [0x0142], parts: ["sensor board 4 x TCS34725 + white LEDs (underside)", "sensor board FFC 24-way 0.5 mm -> main board"], tree: T_COLOUR}
+  - {code: 0x040003, node: main, name: FLOOR_CAL_MISSING, severity: warning, check: "no floor-sensor calibration stored (calib_id = 0)", debounce: {fail: 1, heal: 1, confirm: 1}, freeze: [0xF1A0], tree: T_CAL}
+  - {code: 0x050001, node: main, name: HEAD_LINK_LOST, severity: critical, check: "no frame from the head board for 500 ms", debounce: {fail: 1, heal: 5, confirm: 1},
+     freeze: [0x0150, 0x0151], parts: ["LiDAR slip ring LKMOD00059 (fixed body + rotor coupler)"], tree: T_SLIPRING}
+  - {code: 0x050002, node: main, name: HEAD_LINK_CRC, severity: warning, check: "slip-ring CRC errors > 1 % of frames over 10 s", debounce: {fail: 3, heal: 10, confirm: 2},
+     freeze: [0x0150, 0x0151, 0x0120], parts: ["LiDAR slip ring LKMOD00059 (fixed body + rotor coupler)"], tree: T_SLIPRING}
+  - {code: 0x060001, node: main, name: CAMERA_NO_FRAMES, severity: error, check: "OV2640 delivers no frame for 1 s", debounce: {fail: 2, heal: 2, confirm: 1}, freeze: [0x0160],
+     parts: ["camera OV2640 module PCB", "camera 24-pin FFC ribbon"], tree: T_CAMERA}
+  - {code: 0x070001, node: all, name: WATCHDOG_RESET, severity: warning, check: "last reset was the watchdog", debounce: {fail: 1, heal: 1, confirm: 1}, freeze: [0xF1A2, 0xF1A3, 0xF1A1], tree: T_RESET}
+  - {code: 0x070002, node: all, name: BROWNOUT_RESET, severity: warning, check: "last reset was a brownout", debounce: {fail: 1, heal: 1, confirm: 1}, freeze: [0xF1A2, 0xF1A3], tree: T_BATTERY}
+  - {code: 0x070003, node: all, name: CONFIG_CORRUPT, severity: error, check: "stored configuration / calibration CRC wrong (defaults loaded)", debounce: {fail: 1, heal: 1, confirm: 1}, freeze: [0xF1A0], tree: T_CAL}
+
+# ------------------------------------------------------------------ actuator tests (input/output control) - extended session only,
+# auto-return to the firmware after `max_ms`; `safe` = conditions the node checks first
+io:
+  - {id: 0x0301, node: main, name: spin_head, params: [{name: rev_s, type: u16, scale: 0.001, unit: rev/s, min: 0, max: 3.2}], max_ms: 30000, safe: "robot parked", group: spin motor}
+  - {id: 0x0302, node: main, name: drive_wheel, params: [{name: wheel, type: u8, enum: {0: left, 1: right}}, {name: pwm, type: i16, unit: "%", min: -100, max: 100}],
+     max_ms: 3000, safe: "wheels off the ground (stand)", parts: ["wheel L tire (RB0003)", "wheel R tire (RB0003)"]}
+  - {id: 0x0303, node: main, name: status_led, params: [{name: rgb, type: u32, desc: 0xRRGGBB}], max_ms: 10000, parts: ["status LED 5050 RGB (SMD, on the main board)"]}
+  - {id: 0x0304, node: main, name: camera_tilt, params: [{name: deg, type: i16, scale: 0.1, unit: deg, min: -25, max: 25}], max_ms: 10000, parts: ["camera tilt servo (3.7 g micro)"]}
+  - {id: 0x0305, node: main, name: power_switch, params: [{name: switch, type: u8, enum: {0: drive, 1: lidar_spin, 2: servos, 3: laser}}, {name: on, type: u8}], max_ms: 10000}
+  - {id: 0x0306, node: main, name: floor_leds, params: [{name: ir, type: u8}, {name: white, type: u8}], max_ms: 10000, group: sensor board}
+  - {id: 0x0401, node: head, name: laser_on, params: [{name: pulse_pct, type: u8, unit: "%", min: 0, max: 100}], max_ms: 5000, safe: "power <= 1 mW (Class 2)", parts: ["head: laser 650 nm (moves up/down)"]}
+  - {id: 0x0402, node: head, name: laser_height, params: [{name: mm, type: u16, scale: 0.1, unit: mm, min: 59, max: 81.5}], max_ms: 10000, parts: ["head: laser lift servo (3.7 g micro)"]}
+
+# ------------------------------------------------------------------ routines (self-tests); results are DIDs-like fields; pass = criterion
+routines:
+  - {id: 0x0501, node: head, name: ccd_dark_test, desc: "laser off, 200 dark frames: mean + MAD noise", max_ms: 2000,
+     results: [{name: dark_mean, type: u16, unit: codes}, {name: noise_mad, type: u16, scale: 0.1, unit: codes}], pass: "dark_mean < 400 and noise_mad < 8"}
+  - {id: 0x0502, node: head, name: laser_power_test, desc: "head stopped facing the white jig board at 200 mm: dot peak at a fixed 5 % pulse", max_ms: 3000,
+     results: [{name: peak, type: u16, unit: codes}, {name: width_px, type: u8}], pass: "peak in 1200 .. 3600 and width_px 3 .. 12 (sim: 2300, 6)"}
+  - {id: 0x0503, node: main, name: spin_encoder_test, desc: "spin at 2 rev/s for 3 turns: motor encoder counts per head turn", max_ms: 4000,
+     results: [{name: counts_per_turn, type: u32}, {name: rev_s, type: u16, scale: 0.001}], pass: "counts_per_turn within 1 % of 7 x 4 x 50 x 2.5 = 3500"}
+  - {id: 0x0504, node: main, name: wheel_encoder_test, desc: "each wheel 50 % PWM for 1 s on the stand: counts both ways", max_ms: 5000,
+     results: [{name: fwd_l, type: i32}, {name: fwd_r, type: i32}, {name: rev_l, type: i32}, {name: rev_r, type: i32}], pass: "all |counts| > 1000 and L/R within 10 %"}
+  - {id: 0x0505, node: main, name: line_sensor_test, desc: "robot on the white reference then the black line (calibration floor)", max_ms: 10000,
+     results: [{name: white_min, type: u16}, {name: black_max, type: u16}, {name: worst_channel, type: u8}], pass: "white_min > 1800 and black_max < 500 (sim: 2360 / 238)"}
+  - {id: 0x0506, node: main, name: colour_sensor_test, desc: "robot on the white reference: RGBC of each sensor", max_ms: 2000,
+     results: [{name: c_min, type: u16}, {name: c_max, type: u16}], pass: "c_min > 5000 and c_max / c_min < 1.3 (sim: ~8600)"}
+  - {id: 0x0507, node: main, name: battery_test, desc: "cell voltages at rest + under a 1 s drive load", max_ms: 3000,
+     results: [{name: sag_mv, type: u16}, {name: imbalance_mv, type: u16}], pass: "sag_mv < 400 and imbalance_mv < 100"}
+  - {id: 0x0508, node: main, name: slipring_link_test, desc: "10 s of head frames while spinning at 3 rev/s", max_ms: 12000,
+     results: [{name: frames, type: u32}, {name: crc_errors, type: u32}], pass: "crc_errors < 0.1 % of frames"}
+  - {id: 0x0509, node: main, name: full_check, desc: "all routines that need no fixture, in order; DTCs set on failure", max_ms: 60000,
+     results: [{name: passed, type: u8}, {name: failed, type: u8}], pass: "failed = 0"}
+
+# ------------------------------------------------------------------ guided repair (fault trees). Steps: run a routine / read a DID /
+# ask the user; branches by the result; leaves are repairs with the parts to show in 3D.
+trees:
+  T_SPIN:
+    title: LiDAR head turns too slowly
+    steps:
+      - {id: s1, ask: "Is the window ring + cap seated and nothing rubbing the head (turn it by hand)?", yes: s2, no: "repair: reseat the window ring (lift off, clean, push down onto the 3 crush ribs)", parts: ["window ring (acrylic tube 90/84, lifts off with the cap)"]}
+      - {id: s2, routine: 0x0503, pass: s3, fail: "repair: spin gear / motor - check the 16T gear grub on the D-shaft and the clamp screw", parts: ["LiDAR spin gear 16T", "LiDAR spin motor clamp M2 screw + nut"]}
+      - {id: s3, read: 0x0100, ok: "info: spin is fine at the test speed; check the target speed setting", low: "repair: charge / replace the batteries (spin motor runs at full duty)", parts: ["battery 18650 cells x 2 (2S)"]}
+  T_INDEX:
+    title: No index pulse from the head
+    steps:
+      - {id: s1, ask: "Is the magnet still in the platter underside (hole at r 24 mm)?", yes: s2, no: "repair: glue a 5 x 2 mm magnet back in", parts: ["head: platter + gear"]}
+      - {id: s2, io: 0x0301, ask: "spinning at 1 rev/s: does the hall LED (or scope) pulse?", yes: "repair: firmware / input pin config", no: "repair: replace the A3144 hall on the main board", parts: ["main board ICs (STM32H743VIT6, ICM-20948 IMU, TB6612FNG, BMS, buck, LDO, MOSFET switches)"]}
+  T_CCD:
+    title: CCD gives no signal
+    steps:
+      - {id: s1, routine: 0x0501, pass: s2, fail: "repair: reseat the 12-way FFC at both ends (CCD board + head board), then retest", parts: ["head: FFC flat cable 12-way 0.5 mm (CCD -> STM32)", "head: SMD FPC connectors 12-pin"]}
+      - {id: s2, routine: 0x0502, pass: "info: CCD and laser fine - check the optics (lens focus, red filter, slit)", fail: s3}
+      - {id: s3, ask: "With the laser on (actuator test), is the red dot visible on a wall?", io: 0x0401, yes: "repair: optics path - clean the M12 lens + D lens, check the M12 clamp screw", no: "go: T_LASER", parts: ["head: lens f8", "head: plano-convex cylindrical lens"]}
+  T_CCD_NOISE:
+    title: CCD noise high
+    steps:
+      - {id: s1, read: 0xF1A4, ok: s2, high: "repair: head board too hot - check spin duty, ventilation"}
+      - {id: s2, ask: "Is the CCD hood fitted and the slip-ring wires away from the FFC?", yes: "repair: analog front end - check op-amp supply decoupling", no: "repair: refit the hood / re-route the wires", parts: ["head: CCD hood + M12 split clamp + D-lens seat"]}
+  T_LASER:
+    title: Laser open / weak
+    steps:
+      - {id: s1, io: 0x0401, ask: "Laser on at 50 %: is there a dot?", yes: s2, no: "repair: laser wires (2 pads on the head board) or the laser module", parts: ["head: laser 650 nm (moves up/down)"]}
+      - {id: s2, routine: 0x0502, pass: "info: laser now within limits", fail: "repair: clean the laser exit + window ring; replace the laser if still weak", parts: ["window ring (acrylic tube 90/84, lifts off with the cap)"]}
+  T_WINDOW:
+    title: Window ring ghost high
+    steps:
+      - {id: s1, ask: "Lift off the window ring + cap and clean the inside with IPA. Better?", yes: "info: fixed (dust / fingerprints)", no: "repair: replace the acrylic ring (scratched); run the jig calibration after", parts: ["window ring (acrylic tube 90/84, lifts off with the cap)"]}
+  T_LIFT:
+    title: Laser lift stalls
+    steps:
+      - {id: s1, io: 0x0402, ask: "Sweep 59 -> 81 mm: does the laser move freely?", yes: "repair: servo feedback / supply - check the servos power switch", no: "repair: free the laser in its slot; check the horn pin in the yoke slot", parts: ["head: laser block (vertical slot)", "head: laser lift servo (3.7 g micro)"]}
+  T_DROPOUT:
+    title: Too many dropouts
+    steps:
+      - {id: s1, read: 0x0207, ask: "Mostly saturated (first number)?", yes: "repair: auto exposure limits / very shiny surfaces nearby", no: s2}
+      - {id: s2, ask: "Bright sunlight on the arena?", yes: "repair: fit the 650/10 nm bandpass filter", no: "go: T_WINDOW"}
+  T_ENCODER:
+    title: Wheel encoder mismatch
+    steps:
+      - {id: s1, routine: 0x0504, pass: "info: encoders fine now (intermittent - check the JST-SH 6P plugs)", fail: s2}
+      - {id: s2, ask: "Does the wheel turn during the test?", yes: "repair: encoder PCB / magnet on the motor shaft, or its JST-SH cable", no: "go: T_STALL", parts: ["N20 L encoder PCB", "N20 R encoder PCB"]}
+  T_STALL:
+    title: Motor stall / overcurrent
+    steps:
+      - {id: s1, ask: "Do the wheels turn freely by hand (nothing in the pockets)?", yes: s2, no: "repair: clear the wheel pocket / mudguard", parts: ["wheel L tire (RB0003)", "wheel R tire (RB0003)"]}
+      - {id: s2, io: 0x0302, ask: "Each wheel at 30 % on the stand: does it run?", yes: "info: drive fine - stall was a wall push", no: "repair: TB6612FNG driver or motor; check the motor JST"}
+  T_SLIP:
+    title: Wheel slip
+    steps:
+      - {id: s1, ask: "Are the tyres clean and the floor dust-free?", yes: "info: normal on a slippery floor; lower the acceleration", no: "repair: clean the tyres with IPA"}
+  T_BATTERY:
+    title: Battery / power
+    steps:
+      - {id: s1, routine: 0x0507, pass: "info: battery fine - check what draws current (spin, motors)", fail: s2}
+      - {id: s2, read: 0x0101, ask: "Cells differ by more than 0.1 V?", yes: "repair: replace the cell pair together (matched cells)", no: "repair: charge the battery; check the contacts + springs in the bay", parts: ["battery contacts (nickel plates + springs)", "battery cover (1 screw, bottom)"]}
+  T_RAILS:
+    title: Power rail out of range
+    steps:
+      - {id: s1, read: 0x0100, ok: "repair: buck converter / its inductor on the main board", low: "go: T_BATTERY", parts: ["main board buck inductor"]}
+  T_LINE:
+    title: Line sensor channel stuck
+    steps:
+      - {id: s1, routine: 0x0505, pass: "info: fine after the test - recalibrate (RoboSim calibration floor)", fail: s2}
+      - {id: s2, ask: "Is the sensor window under the stuck channel clean / not blocked?", yes: "repair: that QRE1113 or its resistor on the sensor board", no: "repair: clean the sensor faces", parts: ["sensor board QRE1113 x 16 (underside)"]}
+  T_COLOUR:
+    title: Colour sensor not answering
+    steps:
+      - {id: s1, ask: "Is the 24-way FFC seated at both ends (sensor board + main board J5)?", yes: "repair: TCA9548A mux / the TCS34725 on that channel", no: "repair: reseat the FFC", parts: ["sensor board FFC 24-way 0.5 mm -> main board", "sensor board 4 x TCS34725 + white LEDs (underside)"]}
+  T_CAL:
+    title: Calibration missing / corrupt
+    steps:
+      - {id: s1, ask: "Run the RoboSim calibration floor (or the jig) and write it with Write calibration.", yes: "info: done", no: "info: the robot uses defaults until calibrated"}
+  T_SLIPRING:
+    title: Head link lost / CRC errors
+    steps:
+      - {id: s1, routine: 0x0508, pass: "info: link fine now - intermittent: check the slip-ring solder pads", fail: s2}
+      - {id: s2, ask: "Errors only while spinning?", yes: "repair: slip ring worn / dirty - replace the LKMOD00059", no: "repair: the 6 slip-ring wires at the pads (both boards)", parts: ["LiDAR slip ring LKMOD00059 (fixed body + rotor coupler)"]}
+  T_CAMERA:
+    title: Camera gives no frames
+    steps:
+      - {id: s1, ask: "Is the 24-pin FFC seated in the camera and in J1 (main board underside)?", yes: "repair: OV2640 module", no: "repair: reseat the FFC (contacts facing the right way)", parts: ["camera 24-pin FFC ribbon", "camera OV2640 module PCB"]}
+  T_RESET:
+    title: Unexpected resets
+    steps:
+      - {id: s1, read: 0xF1A2, ask: "Brownout?", yes: "go: T_BATTERY", no: "repair: firmware hang - read the event log, report the fw_hash"}

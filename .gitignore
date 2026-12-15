@@ -1,0 +1,7 @@
+build/
+.xmake/
+__pycache__/
+*.pyc
+.DS_Store
+*.stl
+*.3mf

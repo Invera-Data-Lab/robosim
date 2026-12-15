@@ -1,0 +1,2622 @@
+{
+ "name": "KATI Design 5L",
+ "units": "mm",
+ "up": "z",
+ "source": "cad/chassis_optimized/make_design5_lidar.py",
+ "parts": [
+  {
+   "name": "LiDAR base",
+   "color": "#3a3f47",
+   "vOff": 0,
+   "vCount": 4029,
+   "iOff": 48348,
+   "iCount": 24450,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": true,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "group": "base"
+  },
+  {
+   "name": "head: platter + gear",
+   "color": "#ff9a1f",
+   "vOff": 146148,
+   "vCount": 1493,
+   "iOff": 164064,
+   "iCount": 9006,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    30
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: CCD board",
+   "color": "#1f7a3a",
+   "vOff": 200088,
+   "vCount": 72,
+   "iOff": 200952,
+   "iCount": 444,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -39.51727129848653,
+    14.22621766745515,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: lens f8",
+   "color": "#4a6fa5",
+   "vOff": 202728,
+   "vCount": 96,
+   "iOff": 203880,
+   "iCount": 564,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    13.172423766162176,
+    -4.742072555818384,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: red filter",
+   "color": "#ff3030",
+   "vOff": 206136,
+   "vCount": 8,
+   "iOff": 206232,
+   "iCount": 36,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    24.463072708586896,
+    -8.806706175091284,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: CCD hood + M12 split clamp + D-lens seat",
+   "color": "#222222",
+   "vOff": 206376,
+   "vCount": 457,
+   "iOff": 211860,
+   "iCount": 2814,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": true,
+   "window": false,
+   "hood": true,
+   "explode": [
+    0.0,
+    -0.0,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: front plate (slit + red filter slot)",
+   "color": "#333333",
+   "vOff": 223116,
+   "vCount": 112,
+   "iOff": 224460,
+   "iCount": 672,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    24.463072708586896,
+    -8.806706175091284,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: M2 screws (CCD clamp x 2, M12 clamp)",
+   "color": "#b8bec6",
+   "vOff": 227148,
+   "vCount": 240,
+   "iOff": 230028,
+   "iCount": 1404,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -0.5593154907226563,
+    4.386531829833984,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: M2 nut (M12 clamp)",
+   "color": "#9aa3ad",
+   "vOff": 235644,
+   "vCount": 44,
+   "iOff": 236172,
+   "iCount": 264,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    6.734443664550781,
+    4.776435852050781,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: custom PCB (STM32H743 head board)",
+   "color": "#1f6b3a",
+   "vOff": 237228,
+   "vCount": 128,
+   "iOff": 238764,
+   "iCount": 792,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -15.6,
+    4.8,
+    105
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: custom PCB ICs (STM32H743VIT6, 74HCT04, LDO, op-amp, FETs)",
+   "color": "#141414",
+   "vOff": 241932,
+   "vCount": 60,
+   "iOff": 242652,
+   "iCount": 288,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -14.204999542236328,
+    3.600000286102295,
+    105
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: custom PCB 25 MHz crystal",
+   "color": "#c8ccd2",
+   "vOff": 243804,
+   "vCount": 8,
+   "iOff": 243900,
+   "iCount": 36,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -21.3,
+    7.199999999999999,
+    105
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: custom PCB 0603 capacitors",
+   "color": "#b08a5a",
+   "vOff": 244044,
+   "vCount": 80,
+   "iOff": 245004,
+   "iCount": 360,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -15.0,
+    2.640000343322754,
+    105
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: custom PCB status LED",
+   "color": "#30e060",
+   "vOff": 246444,
+   "vCount": 8,
+   "iOff": 246540,
+   "iCount": 36,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -21.599999999999998,
+    -4.8,
+    105
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: custom PCB SMD JST-SH connectors (SWD, servo)",
+   "color": "#f2f2f2",
+   "vOff": 246684,
+   "vCount": 16,
+   "iOff": 246876,
+   "iCount": 72,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -35,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: custom PCB slip-ring pads",
+   "color": "#d9b44a",
+   "vOff": 247164,
+   "vCount": 48,
+   "iOff": 247740,
+   "iCount": 216,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -9.6,
+    -5.7,
+    105
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: PCB M3 x 8 screws + nuts (through the platter)",
+   "color": "#b8bec6",
+   "vOff": 248604,
+   "vCount": 372,
+   "iOff": 253068,
+   "iCount": 2196,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    30
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: TCD1201D ceramic body (CDIP-22)",
+   "color": "#d8c9a3",
+   "vOff": 261852,
+   "vCount": 16,
+   "iOff": 262044,
+   "iCount": 84,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -26.34484753232435,
+    9.484145111636767,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: TCD1201D glass window",
+   "color": "#bfe3ff",
+   "vOff": 262380,
+   "vCount": 8,
+   "iOff": 262476,
+   "iCount": 36,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -26.34484753232435,
+    9.484145111636767,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: TCD1201D pixel row (2048 x 14 um)",
+   "color": "#26263a",
+   "vOff": 262620,
+   "vCount": 8,
+   "iOff": 262716,
+   "iCount": 36,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -26.34484753232435,
+    9.484145111636767,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: TCD1201D 22 gold pins",
+   "color": "#d9b44a",
+   "vOff": 262860,
+   "vCount": 348,
+   "iOff": 267036,
+   "iCount": 1824,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -26.34484753232435,
+    9.484145111636767,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: FFC flat cable 12-way 0.5 mm (CCD -> STM32)",
+   "color": "#c9a54a",
+   "vOff": 274332,
+   "vCount": 190,
+   "iOff": 276612,
+   "iCount": 1128,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -6.342190361022949,
+    2.3470521926879884,
+    105
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: SMD FPC connectors 12-pin",
+   "color": "#e8e4d8",
+   "vOff": 281124,
+   "vCount": 16,
+   "iOff": 281316,
+   "iCount": 72,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -9.300312042236328,
+    2.8464580535888673,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: laser block (vertical slot)",
+   "color": "#d98a2b",
+   "vOff": 281604,
+   "vCount": 16,
+   "iOff": 281796,
+   "iCount": 96,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -35,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: counterweight steel slug 12 x 7 (~6 g, tune with washers)",
+   "color": "#7d8590",
+   "vOff": 282180,
+   "vCount": 96,
+   "iOff": 283332,
+   "iCount": 576,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    24.550320434570313,
+    11.709901428222658,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: counterweight M3 x 12 countersunk + nut",
+   "color": "#b8bec6",
+   "vOff": 285636,
+   "vCount": 132,
+   "iOff": 287220,
+   "iCount": 780,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    24.550320434570313,
+    11.709901428222658,
+    75
+   ],
+   "group": "head"
+  },
+  {
+   "name": "head: laser lift servo (3.7 g micro)",
+   "color": "#141414",
+   "vOff": 290340,
+   "vCount": 64,
+   "iOff": 291108,
+   "iCount": 372,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -35,
+    75
+   ],
+   "group": "servo"
+  },
+  {
+   "name": "head: servo pedestal",
+   "color": "#d98a2b",
+   "vOff": 292596,
+   "vCount": 8,
+   "iOff": 292692,
+   "iCount": 36,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -35,
+    75
+   ],
+   "group": "servo"
+  },
+  {
+   "name": "head: plano-convex cylindrical lens",
+   "color": "#9fd3ff",
+   "vOff": 292836,
+   "vCount": 54,
+   "iOff": 293484,
+   "iCount": 312,
+   "head": true,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    -13.172423766162176,
+    4.742072555818384,
+    75
+   ],
+   "group": "rod lens"
+  },
+  {
+   "name": "head: laser 650 nm (moves up/down)",
+   "color": "#b87333",
+   "vOff": 294732,
+   "vCount": 379,
+   "iOff": 299280,
+   "iCount": 2286,
+   "head": true,
+   "laser": true,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -35,
+    75
+   ],
+   "group": "laser"
+  },
+  {
+   "name": "LiDAR spin motor N20 + encoder",
+   "color": "#b8bec6",
+   "vOff": 308424,
+   "vCount": 44,
+   "iOff": 308952,
+   "iCount": 252,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    12
+   ],
+   "group": "spin motor"
+  },
+  {
+   "name": "LiDAR spin gear 16T",
+   "color": "#e8e4d8",
+   "vOff": 309960,
+   "vCount": 448,
+   "iOff": 315336,
+   "iCount": 2688,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    12
+   ],
+   "group": "spin motor"
+  },
+  {
+   "name": "LiDAR slip ring LKMOD00059 (fixed body + rotor coupler)",
+   "color": "#d9b44a",
+   "vOff": 326088,
+   "vCount": 240,
+   "iOff": 328968,
+   "iCount": 1428,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "group": "slip ring + bearing"
+  },
+  {
+   "name": "LiDAR bearing 6702",
+   "color": "#9aa3ad",
+   "vOff": 334680,
+   "vCount": 256,
+   "iOff": 337752,
+   "iCount": 1536,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "group": "slip ring + bearing"
+  },
+  {
+   "name": "LiDAR spin motor clamp M2 screw + nut",
+   "color": "#b8bec6",
+   "vOff": 343896,
+   "vCount": 124,
+   "iOff": 345384,
+   "iCount": 732,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    12
+   ],
+   "group": "spin motor"
+  },
+  {
+   "name": "window ring (acrylic tube 90/84, lifts off with the cap)",
+   "color": "#bfe3ff",
+   "vOff": 348312,
+   "vCount": 616,
+   "iOff": 355704,
+   "iCount": 3732,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": true,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    110
+   ],
+   "group": "enclosure"
+  },
+  {
+   "name": "top cap (fixed)",
+   "color": "#3a3f47",
+   "vOff": 370632,
+   "vCount": 616,
+   "iOff": 378024,
+   "iCount": 3720,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": true,
+   "window": true,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    150
+   ],
+   "group": "enclosure"
+  },
+  {
+   "name": "window + cap M2 screws (cap to ring)",
+   "color": "#b8bec6",
+   "vOff": 392904,
+   "vCount": 240,
+   "iOff": 395784,
+   "iCount": 1404,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": true,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    130
+   ],
+   "group": "enclosure screws"
+  },
+  {
+   "name": "N20 L gearbox plates (brass)",
+   "color": "#c9a54a",
+   "vOff": 401400,
+   "vCount": 64,
+   "iOff": 402168,
+   "iCount": 384,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L gear train",
+   "color": "#a8adb5",
+   "vOff": 403704,
+   "vCount": 76,
+   "iOff": 404616,
+   "iCount": 444,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L bushing boss",
+   "color": "#d9b44a",
+   "vOff": 406392,
+   "vCount": 48,
+   "iOff": 406968,
+   "iCount": 276,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L motor can",
+   "color": "#c8ccd2",
+   "vOff": 408072,
+   "vCount": 84,
+   "iOff": 409080,
+   "iCount": 492,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L end cap",
+   "color": "#1c1c1c",
+   "vOff": 411048,
+   "vCount": 60,
+   "iOff": 411768,
+   "iCount": 348,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L encoder PCB",
+   "color": "#1f6b3a",
+   "vOff": 413160,
+   "vCount": 88,
+   "iOff": 414216,
+   "iCount": 528,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L encoder magnet",
+   "color": "#2a2a2a",
+   "vOff": 416328,
+   "vCount": 112,
+   "iOff": 417672,
+   "iCount": 660,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L encoder JST-SH 6P",
+   "color": "#efe7d4",
+   "vOff": 420312,
+   "vCount": 16,
+   "iOff": 420504,
+   "iCount": 84,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L wire 1",
+   "color": "#f2f2f2",
+   "vOff": 420840,
+   "vCount": 8,
+   "iOff": 420936,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L wire 2",
+   "color": "#d62828",
+   "vOff": 421080,
+   "vCount": 8,
+   "iOff": 421176,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L wire 3",
+   "color": "#111111",
+   "vOff": 421320,
+   "vCount": 8,
+   "iOff": 421416,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L wire 4",
+   "color": "#1f5fd6",
+   "vOff": 421560,
+   "vCount": 8,
+   "iOff": 421656,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L wire 5",
+   "color": "#2a9d3a",
+   "vOff": 421800,
+   "vCount": 8,
+   "iOff": 421896,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 L wire 6",
+   "color": "#f2c200",
+   "vOff": 422040,
+   "vCount": 8,
+   "iOff": 422136,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    45,
+    0
+   ],
+   "group": "motor L"
+  },
+  {
+   "name": "N20 R gearbox plates (brass)",
+   "color": "#c9a54a",
+   "vOff": 422280,
+   "vCount": 64,
+   "iOff": 423048,
+   "iCount": 384,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R gear train",
+   "color": "#a8adb5",
+   "vOff": 424584,
+   "vCount": 76,
+   "iOff": 425496,
+   "iCount": 444,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R bushing boss",
+   "color": "#d9b44a",
+   "vOff": 427272,
+   "vCount": 48,
+   "iOff": 427848,
+   "iCount": 276,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R motor can",
+   "color": "#c8ccd2",
+   "vOff": 428952,
+   "vCount": 84,
+   "iOff": 429960,
+   "iCount": 492,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R end cap",
+   "color": "#1c1c1c",
+   "vOff": 431928,
+   "vCount": 60,
+   "iOff": 432648,
+   "iCount": 348,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R encoder PCB",
+   "color": "#1f6b3a",
+   "vOff": 434040,
+   "vCount": 88,
+   "iOff": 435096,
+   "iCount": 528,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R encoder magnet",
+   "color": "#2a2a2a",
+   "vOff": 437208,
+   "vCount": 112,
+   "iOff": 438552,
+   "iCount": 660,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R encoder JST-SH 6P",
+   "color": "#efe7d4",
+   "vOff": 441192,
+   "vCount": 16,
+   "iOff": 441384,
+   "iCount": 84,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R wire 1",
+   "color": "#f2f2f2",
+   "vOff": 441720,
+   "vCount": 8,
+   "iOff": 441816,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R wire 2",
+   "color": "#d62828",
+   "vOff": 441960,
+   "vCount": 8,
+   "iOff": 442056,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R wire 3",
+   "color": "#111111",
+   "vOff": 442200,
+   "vCount": 8,
+   "iOff": 442296,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R wire 4",
+   "color": "#1f5fd6",
+   "vOff": 442440,
+   "vCount": 8,
+   "iOff": 442536,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R wire 5",
+   "color": "#2a9d3a",
+   "vOff": 442680,
+   "vCount": 8,
+   "iOff": 442776,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "N20 R wire 6",
+   "color": "#f2c200",
+   "vOff": 442920,
+   "vCount": 8,
+   "iOff": 443016,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -45,
+    0
+   ],
+   "group": "motor R"
+  },
+  {
+   "name": "wheel L tire (RB0003)",
+   "color": "#1e1e1e",
+   "vOff": 443160,
+   "vCount": 452,
+   "iOff": 448584,
+   "iCount": 2712,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    90,
+    0
+   ],
+   "group": "wheel L"
+  },
+  {
+   "name": "wheel L hub",
+   "color": "#f1f5f9",
+   "vOff": 459432,
+   "vCount": 202,
+   "iOff": 461856,
+   "iCount": 1212,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    90,
+    0
+   ],
+   "group": "wheel L"
+  },
+  {
+   "name": "wheel L 3 mm D-shaft",
+   "color": "#b8bec6",
+   "vOff": 466704,
+   "vCount": 34,
+   "iOff": 467112,
+   "iCount": 192,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    90,
+    0
+   ],
+   "group": "wheel L"
+  },
+  {
+   "name": "wheel R tire (RB0003)",
+   "color": "#1e1e1e",
+   "vOff": 467880,
+   "vCount": 452,
+   "iOff": 473304,
+   "iCount": 2712,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -90,
+    0
+   ],
+   "group": "wheel R"
+  },
+  {
+   "name": "wheel R hub",
+   "color": "#f1f5f9",
+   "vOff": 484152,
+   "vCount": 202,
+   "iOff": 486576,
+   "iCount": 1212,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -90,
+    0
+   ],
+   "group": "wheel R"
+  },
+  {
+   "name": "wheel R 3 mm D-shaft",
+   "color": "#b8bec6",
+   "vOff": 491424,
+   "vCount": 34,
+   "iOff": 491832,
+   "iCount": 192,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    -90,
+    0
+   ],
+   "group": "wheel R"
+  },
+  {
+   "name": "caster RB0265 ball",
+   "color": "#e2e8f0",
+   "vOff": 492600,
+   "vCount": 326,
+   "iOff": 496512,
+   "iCount": 1944,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -45
+   ],
+   "group": "caster"
+  },
+  {
+   "name": "caster RB0265 housing",
+   "color": "#94a3b8",
+   "vOff": 504288,
+   "vCount": 385,
+   "iOff": 508908,
+   "iCount": 2298,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -45
+   ],
+   "group": "caster"
+  },
+  {
+   "name": "sensor board PCB (16-ch line + colour)",
+   "color": "#1f6b3a",
+   "vOff": 518100,
+   "vCount": 8,
+   "iOff": 518196,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -35
+   ],
+   "group": "sensor board"
+  },
+  {
+   "name": "sensor board QRE1113 x 16 (underside)",
+   "color": "#141414",
+   "vOff": 518340,
+   "vCount": 128,
+   "iOff": 519876,
+   "iCount": 576,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -35
+   ],
+   "group": "sensor board"
+  },
+  {
+   "name": "sensor board 4 x TCS34725 + white LEDs (underside)",
+   "color": "#f5f5e8",
+   "vOff": 522180,
+   "vCount": 64,
+   "iOff": 522948,
+   "iCount": 288,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -35
+   ],
+   "group": "sensor board"
+  },
+  {
+   "name": "sensor board top-side parts (TCA9548A mux, resistors, FETs, caps)",
+   "color": "#b08a5a",
+   "vOff": 524100,
+   "vCount": 352,
+   "iOff": 528324,
+   "iCount": 1584,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -35
+   ],
+   "group": "sensor board"
+  },
+  {
+   "name": "sensor board FPC 24-pin",
+   "color": "#e8e4d8",
+   "vOff": 534660,
+   "vCount": 8,
+   "iOff": 534756,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -35
+   ],
+   "group": "sensor board"
+  },
+  {
+   "name": "sensor board FFC 24-way 0.5 mm -> main board",
+   "color": "#c9a54a",
+   "vOff": 534900,
+   "vCount": 12,
+   "iOff": 535044,
+   "iCount": 60,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -35
+   ],
+   "group": "sensor board"
+  },
+  {
+   "name": "main board (STM32H743, in the base)",
+   "color": "#1f6b3a",
+   "vOff": 535284,
+   "vCount": 572,
+   "iOff": 542148,
+   "iCount": 3504,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "group": "main board"
+  },
+  {
+   "name": "main board ICs (STM32H743VIT6, ICM-20948 IMU, TB6612FNG, BMS, buck, LDO, MOSFET switches)",
+   "color": "#141414",
+   "vOff": 556164,
+   "vCount": 104,
+   "iOff": 557412,
+   "iCount": 480,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "group": "main board"
+  },
+  {
+   "name": "main board buck inductor",
+   "color": "#4a4a4a",
+   "vOff": 559332,
+   "vCount": 8,
+   "iOff": 559428,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "group": "main board"
+  },
+  {
+   "name": "main board 25 MHz crystal",
+   "color": "#c8ccd2",
+   "vOff": 559572,
+   "vCount": 8,
+   "iOff": 559668,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "group": "main board"
+  },
+  {
+   "name": "main board 0603 capacitors",
+   "color": "#b08a5a",
+   "vOff": 559812,
+   "vCount": 72,
+   "iOff": 560676,
+   "iCount": 324,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "group": "main board"
+  },
+  {
+   "name": "main board JST-SH IO connectors",
+   "color": "#f2f2f2",
+   "vOff": 561972,
+   "vCount": 24,
+   "iOff": 562260,
+   "iCount": 108,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "group": "main board"
+  },
+  {
+   "name": "main board FPC connectors (camera, sensor board)",
+   "color": "#e8e4d8",
+   "vOff": 562692,
+   "vCount": 16,
+   "iOff": 562884,
+   "iCount": 72,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "group": "main board"
+  },
+  {
+   "name": "main board slip-ring pads",
+   "color": "#d9b44a",
+   "vOff": 563172,
+   "vCount": 48,
+   "iOff": 563748,
+   "iCount": 216,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "group": "main board"
+  },
+  {
+   "name": "main board M3 x 6 screws + nuts (captive in the standoffs)",
+   "color": "#b8bec6",
+   "vOff": 564612,
+   "vCount": 496,
+   "iOff": 570564,
+   "iCount": 2928,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    60
+   ],
+   "group": "main board"
+  },
+  {
+   "name": "camera OV2640 module PCB",
+   "color": "#1f3a6b",
+   "vOff": 582276,
+   "vCount": 8,
+   "iOff": 582372,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": true,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "group": "camera (tilts)"
+  },
+  {
+   "name": "camera lens holder",
+   "color": "#111111",
+   "vOff": 582516,
+   "vCount": 8,
+   "iOff": 582612,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": true,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "group": "camera (tilts)"
+  },
+  {
+   "name": "camera lens",
+   "color": "#4a6fa5",
+   "vOff": 582756,
+   "vCount": 64,
+   "iOff": 583524,
+   "iCount": 372,
+   "head": false,
+   "laser": false,
+   "camTilt": true,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "group": "camera (tilts)"
+  },
+  {
+   "name": "camera tilt cradle",
+   "color": "#d98a2b",
+   "vOff": 585012,
+   "vCount": 218,
+   "iOff": 587628,
+   "iCount": 1296,
+   "head": false,
+   "laser": false,
+   "camTilt": true,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "group": "camera (tilts)"
+  },
+  {
+   "name": "camera retainer strap",
+   "color": "#d98a2b",
+   "vOff": 592812,
+   "vCount": 44,
+   "iOff": 593340,
+   "iCount": 252,
+   "head": false,
+   "laser": false,
+   "camTilt": true,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "group": "camera (tilts)"
+  },
+  {
+   "name": "camera M2 screws (strap)",
+   "color": "#b8bec6",
+   "vOff": 594348,
+   "vCount": 160,
+   "iOff": 596268,
+   "iCount": 936,
+   "head": false,
+   "laser": false,
+   "camTilt": true,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "group": "camera (tilts)"
+  },
+  {
+   "name": "camera tilt servo (3.7 g micro)",
+   "color": "#141414",
+   "vOff": 600012,
+   "vCount": 64,
+   "iOff": 600780,
+   "iCount": 372,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "group": "camera servo + post"
+  },
+  {
+   "name": "camera pivot post",
+   "color": "#d98a2b",
+   "vOff": 602268,
+   "vCount": 40,
+   "iOff": 602748,
+   "iCount": 240,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "group": "camera servo + post"
+  },
+  {
+   "name": "camera 24-pin FFC ribbon",
+   "color": "#c9a54a",
+   "vOff": 603708,
+   "vCount": 81,
+   "iOff": 604680,
+   "iCount": 474,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    45,
+    0,
+    0
+   ],
+   "group": "camera FFC"
+  },
+  {
+   "name": "status LED 5050 RGB (SMD, on the main board)",
+   "color": "#f5f5e8",
+   "vOff": 606576,
+   "vCount": 8,
+   "iOff": 606672,
+   "iCount": 36,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    20
+   ],
+   "group": "LEDs"
+  },
+  {
+   "name": "status LED light pipe (clear PETG)",
+   "color": "#cfe9ff",
+   "vOff": 606816,
+   "vCount": 64,
+   "iOff": 607584,
+   "iCount": 372,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    20
+   ],
+   "group": "LEDs"
+  },
+  {
+   "name": "battery 18650 cells x 2 (2S)",
+   "color": "#2f6fd0",
+   "vOff": 609072,
+   "vCount": 192,
+   "iOff": 611376,
+   "iCount": 1128,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -40
+   ],
+   "group": "battery cells"
+  },
+  {
+   "name": "battery + terminals",
+   "color": "#c8ccd2",
+   "vOff": 615888,
+   "vCount": 96,
+   "iOff": 617040,
+   "iCount": 552,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -40
+   ],
+   "group": "battery cells"
+  },
+  {
+   "name": "battery contacts (nickel plates + springs)",
+   "color": "#d0d6dc",
+   "vOff": 619248,
+   "vCount": 152,
+   "iOff": 621072,
+   "iCount": 876,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    0
+   ],
+   "group": "battery contacts"
+  },
+  {
+   "name": "battery cover (1 screw, bottom)",
+   "color": "#5a606a",
+   "vOff": 624576,
+   "vCount": 106,
+   "iOff": 625848,
+   "iCount": 636,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": true,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "group": "battery cover"
+  },
+  {
+   "name": "battery cover M3 x 8 countersunk screw + nut",
+   "color": "#b8bec6",
+   "vOff": 628392,
+   "vCount": 132,
+   "iOff": 629976,
+   "iCount": 780,
+   "head": false,
+   "laser": false,
+   "camTilt": false,
+   "shell": false,
+   "window": false,
+   "hood": false,
+   "explode": [
+    0,
+    0,
+    -70
+   ],
+   "group": "battery screw"
+  }
+ ],
+ "horns": [
+  {
+   "vOff": 633096,
+   "vCount": 93,
+   "iOff": 634212,
+   "iCount": 546
+  },
+  {
+   "vOff": 636396,
+   "vCount": 92,
+   "iOff": 637500,
+   "iCount": 540
+  },
+  {
+   "vOff": 639660,
+   "vCount": 92,
+   "iOff": 640764,
+   "iCount": 540
+  },
+  {
+   "vOff": 642924,
+   "vCount": 92,
+   "iOff": 644028,
+   "iCount": 540
+  },
+  {
+   "vOff": 646188,
+   "vCount": 95,
+   "iOff": 647328,
+   "iCount": 558
+  },
+  {
+   "vOff": 649560,
+   "vCount": 91,
+   "iOff": 650652,
+   "iCount": 534
+  },
+  {
+   "vOff": 652788,
+   "vCount": 90,
+   "iOff": 653868,
+   "iCount": 528
+  },
+  {
+   "vOff": 655980,
+   "vCount": 93,
+   "iOff": 657096,
+   "iCount": 546
+  },
+  {
+   "vOff": 659280,
+   "vCount": 94,
+   "iOff": 660408,
+   "iCount": 552
+  },
+  {
+   "vOff": 662616,
+   "vCount": 94,
+   "iOff": 663744,
+   "iCount": 552
+  },
+  {
+   "vOff": 665952,
+   "vCount": 92,
+   "iOff": 667056,
+   "iCount": 540
+  },
+  {
+   "vOff": 669216,
+   "vCount": 90,
+   "iOff": 670296,
+   "iCount": 528
+  },
+  {
+   "vOff": 672408,
+   "vCount": 92,
+   "iOff": 673512,
+   "iCount": 540
+  },
+  {
+   "vOff": 675672,
+   "vCount": 94,
+   "iOff": 676800,
+   "iCount": 552
+  },
+  {
+   "vOff": 679008,
+   "vCount": 92,
+   "iOff": 680112,
+   "iCount": 540
+  },
+  {
+   "vOff": 682272,
+   "vCount": 92,
+   "iOff": 683376,
+   "iCount": 540
+  },
+  {
+   "vOff": 685536,
+   "vCount": 93,
+   "iOff": 686652,
+   "iCount": 546
+  },
+  {
+   "vOff": 688836,
+   "vCount": 94,
+   "iOff": 689964,
+   "iCount": 552
+  },
+  {
+   "vOff": 692172,
+   "vCount": 93,
+   "iOff": 693288,
+   "iCount": 546
+  },
+  {
+   "vOff": 695472,
+   "vCount": 90,
+   "iOff": 696552,
+   "iCount": 528
+  },
+  {
+   "vOff": 698664,
+   "vCount": 92,
+   "iOff": 699768,
+   "iCount": 540
+  },
+  {
+   "vOff": 701928,
+   "vCount": 94,
+   "iOff": 703056,
+   "iCount": 552
+  },
+  {
+   "vOff": 705264,
+   "vCount": 94,
+   "iOff": 706392,
+   "iCount": 552
+  },
+  {
+   "vOff": 708600,
+   "vCount": 93,
+   "iOff": 709716,
+   "iCount": 546
+  },
+  {
+   "vOff": 711900,
+   "vCount": 90,
+   "iOff": 712980,
+   "iCount": 528
+  },
+  {
+   "vOff": 715092,
+   "vCount": 90,
+   "iOff": 716172,
+   "iCount": 528
+  },
+  {
+   "vOff": 718284,
+   "vCount": 95,
+   "iOff": 719424,
+   "iCount": 558
+  },
+  {
+   "vOff": 721656,
+   "vCount": 92,
+   "iOff": 722760,
+   "iCount": 540
+  },
+  {
+   "vOff": 724920,
+   "vCount": 92,
+   "iOff": 726024,
+   "iCount": 540
+  },
+  {
+   "vOff": 728184,
+   "vCount": 93,
+   "iOff": 729300,
+   "iCount": 546
+  },
+  {
+   "vOff": 731484,
+   "vCount": 94,
+   "iOff": 732612,
+   "iCount": 552
+  }
+ ],
+ "lidar": {
+  "beamLo": 59.0,
+  "beamHi": 81.5,
+  "moduleZ": 14.5,
+  "optZ": 50.0,
+  "gearRatio": 2.5,
+  "maxRevPerS": 3.17,
+  "window": {
+   "ri": 42.0,
+   "ro": 45.0,
+   "z0": 54.0,
+   "z1": 89.75
+  }
+ },
+ "camera": {
+  "pivot": [
+   43.5,
+   0.0,
+   32.0
+  ],
+  "lens": [
+   53.6,
+   0.0,
+   32.0
+  ],
+  "tiltMaxDeg": 25.0,
+  "hfovDeg": 60.0,
+  "res": [
+   160,
+   120
+  ]
+ },
+ "sensors": {
+  "qre": [
+   {
+    "x": 41.0,
+    "y": -30.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": -26.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": -22.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": -18.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": -14.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": -10.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": -6.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": -2.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": 2.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": 6.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": 10.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": 14.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": 18.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": 22.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": 26.0,
+    "h": 3.0
+   },
+   {
+    "x": 41.0,
+    "y": 30.0,
+    "h": 3.0
+   }
+  ],
+  "tcs": [
+   {
+    "x": 18.0,
+    "y": -8.0,
+    "h": 4.05
+   },
+   {
+    "x": 18.0,
+    "y": 8.0,
+    "h": 4.05
+   },
+   {
+    "x": 34.0,
+    "y": -8.0,
+    "h": 4.05
+   },
+   {
+    "x": 34.0,
+    "y": 8.0,
+    "h": 4.05
+   }
+  ],
+  "shade": 0.04
+ },
+ "drive": {
+  "axleX": 20.0,
+  "wheelY": 54.5,
+  "wheelR": 21.5,
+  "wheelW": 19.0,
+  "casterX": -38.0
+ },
+ "footprint": [
+  {
+   "cx": 25,
+   "cy": 0,
+   "hx": 25,
+   "hy": 50,
+   "z0": 0,
+   "z1": 58.0,
+   "name": "body front (D)"
+  },
+  {
+   "cyl": true,
+   "cx": 0,
+   "cy": 0,
+   "r": 50,
+   "z0": 0,
+   "z1": 58.0,
+   "name": "body rear (round)"
+  },
+  {
+   "cx": 20.0,
+   "cy": 54.5,
+   "hx": 26.700000000000003,
+   "hy": 14.700000000000003,
+   "z0": 0,
+   "z1": 48.2,
+   "name": "wheel L + mudguard"
+  },
+  {
+   "cx": 20.0,
+   "cy": -54.5,
+   "hx": 26.700000000000003,
+   "hy": 14.700000000000003,
+   "z0": 0,
+   "z1": 48.2,
+   "name": "wheel R + mudguard"
+  },
+  {
+   "cx": 52,
+   "cy": 0.0,
+   "hx": 2.0,
+   "hy": 5.0,
+   "z0": 23.0,
+   "z1": 41.0,
+   "name": "camera nose"
+  }
+ ],
+ "optics": {
+  "laserO": [
+   10.0,
+   -34.0,
+   50.0
+  ],
+  "laserDir": [
+   1,
+   0,
+   0
+  ],
+  "lensC": [
+   10.0,
+   2.0,
+   50.0
+  ],
+  "camAxis": [
+   0.9408874118687268,
+   -0.3387194682727417,
+   0
+  ],
+  "camY": [
+   0.3387194682727417,
+   0.9408874118687268,
+   0
+  ],
+  "f": 8.0,
+  "v": 8.333333333333334,
+  "pitch": 0.014,
+  "pixH": 0.2,
+  "nPix": 2048,
+  "pixI0": 1024,
+  "lensD": 4.0,
+  "imgR": 4.0,
+  "slitW": 12.0,
+  "slitH": 2.0,
+  "slitX": 5.2,
+  "focus": 200.0,
+  "baseline": 36.0,
+  "optZ": 50.0,
+  "headR": 44.0,
+  "J": 5.685591168003157e-05
+ },
+ "contactsAllowed": [
+  [
+   "LEDs",
+   "main board"
+  ],
+  [
+   "base",
+   "LEDs"
+  ],
+  [
+   "base",
+   "battery contacts"
+  ],
+  [
+   "base",
+   "camera servo + post"
+  ],
+  [
+   "base",
+   "enclosure"
+  ],
+  [
+   "base",
+   "enclosure screws"
+  ],
+  [
+   "base",
+   "slip ring + bearing"
+  ],
+  [
+   "base",
+   "spin motor"
+  ],
+  [
+   "battery cells",
+   "battery contacts"
+  ],
+  [
+   "battery cover",
+   "battery screw"
+  ],
+  [
+   "camera (tilts)",
+   "camera servo + post"
+  ],
+  [
+   "camera FFC",
+   "camera (tilts)"
+  ],
+  [
+   "camera FFC",
+   "main board"
+  ],
+  [
+   "counterweight",
+   "head"
+  ],
+  [
+   "enclosure",
+   "enclosure screws"
+  ],
+  [
+   "motor L",
+   "wheel L"
+  ],
+  [
+   "motor R",
+   "wheel R"
+  ],
+  [
+   "sensor board",
+   "main board"
+  ],
+  [
+   "servo",
+   "head"
+  ],
+  [
+   "servo",
+   "horn"
+  ],
+  [
+   "slip ring + bearing",
+   "head"
+  ],
+  [
+   "spin motor",
+   "head"
+  ]
+ ]
+}
