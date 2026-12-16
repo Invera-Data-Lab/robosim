@@ -1,5 +1,7 @@
 # PeraBots RoboSim
 
+![RoboSim: KATI Design 5L scanning the maze - live LiDAR points, CCD trace, true vs. the robot's own map, floor sensors, front camera](docs/robosim.png)
+
 Robot simulator GUI for PeraBots robots (KATI Design 5L first). Native C++23 + raylib, macOS (Apple silicon).
 Standalone repo: everything it needs is inside (see *Layout*); it is also developed inside the PeraBots project.
 It loads a **robot package** (your 3D model + the robot's data) and runs it in a physics simulation: the spinning
