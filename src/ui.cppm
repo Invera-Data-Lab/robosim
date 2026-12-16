@@ -62,6 +62,7 @@ struct Theme {
         ascii_cps.push_back(0x00B0);
 
         const char *sans_path = "/System/Library/Fonts/SFNS.ttf";
+        if (!FileExists(sans_path)) sans_path = "C:/Windows/Fonts/segoeui.ttf";   // Windows: Segoe UI
         if (FileExists(sans_path)) {
             sans = LoadFontEx(sans_path, 48, ascii_cps.data(), static_cast<int>(ascii_cps.size()));
             SetTextureFilter(sans.texture, TEXTURE_FILTER_BILINEAR);
@@ -74,6 +75,7 @@ struct Theme {
         const char *mono_candidates[] = {
             userMono.c_str(),                                    // JetBrains Mono NL Nerd Font if installed
             "/System/Library/Fonts/SFNSMono.ttf",
+            "C:/Windows/Fonts/consola.ttf",                      // Windows: Consolas
         };
         for (const char *p : mono_candidates) {
             if (FileExists(p)) {

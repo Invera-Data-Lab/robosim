@@ -26,6 +26,17 @@ make clean      # remove build outputs
 ```
 Needs: Homebrew raylib 6, LLVM (`/opt/homebrew/opt/llvm`), xmake, nlohmann-json; node for `check-js`; uv for `export`.
 
+### Windows
+```powershell
+winget install Microsoft.VisualStudio.2022.BuildTools   # with the "Desktop development with C++" workload (MSVC)
+winget install Xmake-io.Xmake OpenJS.NodeJS.LTS         # node only for check-js
+xmake f -P . -m release -y          # first run downloads + builds raylib and nlohmann_json (xmake packages)
+xmake -P . -y robosim
+xmake run -P . robosim --robot robots/design5l
+xmake -P . -y engine_check; xmake run -P . engine_check robots/design5l    # = make check
+```
+The UI falls back to raylib's built-in font when the macOS SF fonts are not there.
+
 ## Controls
 Mouse: drag = orbit, right / middle / Shift-drag = pan, scroll = zoom, click a part = its name, double-click = zoom
 to the robot. Trackpad: two-finger scroll = zoom (sideways = turn). Keys: arrows = drive the robot, F = camera

@@ -182,13 +182,14 @@ int main(int argc, char **argv) {
     auto loadRobot = [&](const std::string &dir) -> std::string {
         try {
             Robot R = load_robot(dir); Geo g; std::vector<FloorSensorDef> q, t;
-            const auto &o = R.raw.at("optics"); auto v3 = [&](const char *k) { return V3{o.at(k)[0], o.at(k)[1], o.at(k)[2]}; };
+            const auto raw = nlohmann::json::parse(R.rawJson);
+            const auto &o = raw.at("optics"); auto v3 = [&](const char *k) { return V3{o.at(k)[0], o.at(k)[1], o.at(k)[2]}; };
             g.laserO = v3("laserO"); g.laserDir = v3("laserDir"); g.lensC = v3("lensC"); g.camAxis = v3("camAxis"); g.camY = v3("camY");
             g.f = o.at("f"); g.focus = o.at("focus"); g.lensD = o.at("lensD"); g.imgR = o.at("imgR"); g.slitH = o.at("slitH"); g.optZ = o.at("optZ"); g.J = o.value("J", 5.6e-5);
-            for (const auto &s : R.raw.at("sensors").value("qre", nlohmann::json::array())) q.push_back({s.at("x"), s.at("y"), s.at("h")});
-            for (const auto &s : R.raw.at("sensors").value("tcs", nlohmann::json::array())) t.push_back({s.at("x"), s.at("y"), s.at("h")});
+            for (const auto &s : raw.at("sensors").value("qre", nlohmann::json::array())) q.push_back({s.at("x"), s.at("y"), s.at("h")});
+            for (const auto &s : raw.at("sensors").value("tcs", nlohmann::json::array())) t.push_back({s.at("x"), s.at("y"), s.at("h")});
             if (gfxUp) gfx.unload();
-            A.R = std::move(R); A.geo = g; A.qre = q; A.tcs = t; A.shade = A.R.raw.at("sensors").value("shade", 0.04);
+            A.R = std::move(R); A.geo = g; A.qre = q; A.tcs = t; A.shade = raw.at("sensors").value("shade", 0.04);
             A.colCal.clear(); A.lineCal.reset(); A.camCal.clear(); A.calResult.clear(); A.CR = App::CalRun{};
             A.C.laserZ = A.R.beamLo; A.C.rps = std::min(3.1f, A.R.maxRevPerS);
             gfx = Renderer{}; gfx.init(A.R); gfxUp = true; A.rebuild();

@@ -16,15 +16,51 @@ module;
 #include <optional>
 #include <string>
 #include <vector>
+#ifdef _WIN32
+#ifndef WIN32_LEAN_AND_MEAN
+#define WIN32_LEAN_AND_MEAN
+#endif
+#ifndef NOMINMAX
+#define NOMINMAX
+#endif
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#include <mstcpip.h>
+#ifndef SIO_UDP_CONNRESET
+#define SIO_UDP_CONNRESET _WSAIOW(IOC_VENDOR, 12)
+#endif
+#else
 #include <arpa/inet.h>
 #include <fcntl.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#endif
 #include "diag/pbdiag_service.hpp"
 
 export module perabots.sim.diag;
 import perabots.sim.engine;
+
+// UDP socket calls that differ between Winsock and POSIX (module-local, not exported)
+namespace robosim_net {
+#ifdef _WIN32
+using sock_t = SOCKET; using socklen_t = int;
+inline constexpr sock_t kNoSock = INVALID_SOCKET;
+inline bool startup() { static const bool ok = [] { WSADATA d; return WSAStartup(MAKEWORD(2, 2), &d) == 0; }(); return ok; }
+inline void close_sock(sock_t s) { closesocket(s); }
+inline void set_nonblocking(sock_t s) {
+    u_long on = 1; ioctlsocket(s, FIONBIO, &on);
+    BOOL off = FALSE; DWORD n = 0;   // a tester that went away must not make recvfrom fail with WSAECONNRESET
+    WSAIoctl(s, SIO_UDP_CONNRESET, &off, sizeof off, nullptr, 0, &n, nullptr, nullptr);
+}
+#else
+using sock_t = int; using ::socklen_t;
+inline constexpr sock_t kNoSock = -1;
+inline bool startup() { return true; }
+inline void close_sock(sock_t s) { close(s); }
+inline void set_nonblocking(sock_t s) { fcntl(s, F_SETFL, O_NONBLOCK); }
+#endif
+}
 
 export namespace perabots::sim {
 namespace pd = perabots::diag;
@@ -82,13 +118,14 @@ public:
     Plant pl; HostOut out; int port = 47020; std::string status = "off";
     VirtualDiag() : mainApp_(*this, true), headApp_(*this, false),
                     main_(pd::kNode_main, 0, mainApp_, 0x4B415449u), head_(pd::kNode_head, 1, headApp_, 0x4B415449u) {}
-    ~VirtualDiag() { if (sock_ >= 0) close(sock_); }
+    ~VirtualDiag() { if (sock_ != robosim_net::kNoSock) robosim_net::close_sock(sock_); }
 
     bool open(int p) {
-        port = p; sock_ = socket(AF_INET, SOCK_DGRAM, 0); if (sock_ < 0) { status = "no socket"; return false; }
+        port = p; if (!robosim_net::startup()) { status = "no socket"; return false; }
+        sock_ = socket(AF_INET, SOCK_DGRAM, 0); if (sock_ == robosim_net::kNoSock) { status = "no socket"; return false; }
         sockaddr_in a{}; a.sin_family = AF_INET; a.sin_port = htons(static_cast<uint16_t>(p)); a.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-        if (bind(sock_, reinterpret_cast<sockaddr *>(&a), sizeof a) < 0) { close(sock_); sock_ = -1; status = "UDP " + std::to_string(p) + " busy"; return false; }
-        fcntl(sock_, F_SETFL, O_NONBLOCK); status = "UDP " + std::to_string(p) + " (127.0.0.1)";
+        if (bind(sock_, reinterpret_cast<sockaddr *>(&a), sizeof a) < 0) { robosim_net::close_sock(sock_); sock_ = robosim_net::kNoSock; status = "UDP " + std::to_string(p) + " busy"; return false; }
+        robosim_net::set_nonblocking(sock_); status = "UDP " + std::to_string(p) + " (127.0.0.1)";
         main_.begin(0, pd::fw::Service::kResetPowerOn); head_.begin(0, pd::fw::Service::kResetPowerOn); return true;
     }
     void set_fault(int i, bool v) { if (i >= 0 && i < kNumFaults) pl.fault[i] = v; }
@@ -135,7 +172,7 @@ private:
     };
     Board mainApp_, headApp_; pd::fw::Service main_, head_;
     std::vector<uint8_t> memMain_, memHead_;
-    int sock_ = -1; sockaddr_in peer_{}; bool hasPeer_ = false; double nowMs_ = 0, simMs_ = 0, lastMon_ = 0, lastRx_ = -1; uint32_t rxFrames_ = 0;
+    robosim_net::sock_t sock_ = robosim_net::kNoSock; sockaddr_in peer_{}; bool hasPeer_ = false; double nowMs_ = 0, simMs_ = 0, lastMon_ = 0, lastRx_ = -1; uint32_t rxFrames_ = 0;
     uint8_t pendingReset_ = 0xFF; std::deque<std::vector<uint8_t>> toSend_;
     const Engine *eng_ = nullptr; double vs0_ = 5, fmax0_ = 0; bool laserTest_ = false; double laserTestFrac_ = 0;
     std::optional<std::array<double, 2>> ioWheel_; double ioSpin_ = -1;
@@ -423,21 +460,37 @@ private:
     }
     uint32_t fwdCount_ = 0;
     void send(const uint8_t *w, size_t n) {
-        if (sock_ < 0 || !hasPeer_) return;
+        if (sock_ == robosim_net::kNoSock || !hasPeer_) return;
         std::string s = "pbdp_rsp "; char h[3];
         for (size_t i = 0; i < n; ++i) { if (w[i] == 0 && i + 1 == n) break; std::snprintf(h, 3, "%02X", w[i]); s += h; }
-        sendto(sock_, s.data(), s.size(), 0, reinterpret_cast<sockaddr *>(&peer_), sizeof peer_);
+        sendto(sock_, s.data(), static_cast<int>(s.size()), 0, reinterpret_cast<sockaddr *>(&peer_), sizeof peer_);
+    }
+    // "pbdp <hex>" payload -> bytes; trailing whitespace (e.g. a newline from nc) is ignored. false = not even-length hex
+    uint32_t badHex_ = 0;
+    static bool parse_hex(const std::string &s, size_t from, std::vector<uint8_t> &out) {
+        size_t end = s.size();
+        while (end > from && (s[end - 1] == '\n' || s[end - 1] == '\r' || s[end - 1] == ' ' || s[end - 1] == '\t')) --end;
+        if (end < from || (end - from) % 2) return false;
+        auto nib = [](char c) -> int { return c >= '0' && c <= '9' ? c - '0' : c >= 'a' && c <= 'f' ? c - 'a' + 10 : c >= 'A' && c <= 'F' ? c - 'A' + 10 : -1; };
+        out.clear(); out.reserve((end - from) / 2);
+        for (size_t i = from; i < end; i += 2) {
+            const int hi = nib(s[i]), lo = nib(s[i + 1]);
+            if (hi < 0 || lo < 0) return false;
+            out.push_back(static_cast<uint8_t>(hi << 4 | lo));
+        }
+        return true;
     }
     void poll(uint32_t now) {
-        if (sock_ < 0) return;
+        if (sock_ == robosim_net::kNoSock) return;
         char buf[8192];
         for (int k = 0; k < 32; ++k) {
-            sockaddr_in from{}; socklen_t fl = sizeof from;
-            const ssize_t r = recvfrom(sock_, buf, sizeof buf - 1, 0, reinterpret_cast<sockaddr *>(&from), &fl);
+            sockaddr_in from{}; robosim_net::socklen_t fl = sizeof from;
+            const auto r = recvfrom(sock_, buf, static_cast<int>(sizeof buf - 1), 0, reinterpret_cast<sockaddr *>(&from), &fl);
             if (r <= 0) break;
             buf[r] = 0; peer_ = from; hasPeer_ = true; const std::string msg(buf, static_cast<size_t>(r));
             if (msg.rfind("pbdp ", 0) == 0) {
-                std::vector<uint8_t> w; for (size_t i = 5; i + 1 < msg.size(); i += 2) w.push_back(static_cast<uint8_t>(std::stoi(msg.substr(i, 2), nullptr, 16)));
+                std::vector<uint8_t> w;
+                if (!parse_hex(msg, 5, w)) { ++badHex_; continue; }   // malformed datagram: drop it (never throw from here)
                 while (!w.empty() && w.back() == 0) w.pop_back();
                 ++rxFrames_; lastRx_ = nowMs_;
                 uint8_t ans[pd::kMaxWire + 4]; const size_t m = main_.handle(w.data(), w.size(), ans, sizeof ans, now);

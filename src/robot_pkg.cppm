@@ -43,7 +43,7 @@ struct Robot {
     float camPivot[3]{}, camLens[3]{}, camTiltMax = 25, camHfov = 60;
     std::vector<FootBox> footprint;
     std::vector<std::pair<std::string, std::string>> contactsAllowed;
-    nlohmann::json raw;
+    std::string rawJson;                // robot.json text (a json member here trips MSVC's module support; parse it where needed)
 };
 
 inline void hex_color(const std::string &h, uint8_t &r, uint8_t &g, uint8_t &b) {
@@ -124,8 +124,8 @@ Robot load_robot(const std::string &dir) {
     Robot R; R.dir = dir;
     std::ifstream jf(dir + "/robot.json");
     if (!jf) throw std::runtime_error("cannot open " + dir + "/robot.json");
-    R.raw = nlohmann::json::parse(jf);
-    const auto &J = R.raw;
+    R.rawJson.assign(std::istreambuf_iterator<char>(jf), std::istreambuf_iterator<char>());
+    const auto J = nlohmann::json::parse(R.rawJson);
     for (const char *k : {"parts", "lidar", "camera", "sensors", "footprint", "optics"})
         if (!J.contains(k)) throw std::runtime_error(std::string("robot.json has no \"") + k + "\" section (see README.md)");
     std::vector<char> bin;
